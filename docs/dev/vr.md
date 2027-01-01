@@ -52,6 +52,13 @@ out: stereo at frame 6306, the flat screen at the pause (7202), stereo again at 
 
 ## Scale and pitch
 
+The PC VR theater panel now starts 0.5 m higher, at a physical 3.2 × 1.8 m, with a
+3840 × 2160 swapchain. The desktop mirror requests 3840 × 2160 at startup. The flat
+game image remains 4:3 within those 16:9 surfaces; the renderer draws side bars.
+The panel position and dimensions are `vr.txt` settings; the mirror's initial size is
+set by the game's VR window hook. These are startup requests and still need a headset
+check for comfort and runtime swapchain support.
+
 - `units_per_metre` 100: in view space the player's kart is about 200 units long, its
   wheelbase about 100 and its track about 150, its wheels about 65 across. (Its speed says
   otherwise: about 43 units a frame at roughly 30 mph on the speedometer would be nearer

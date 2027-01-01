@@ -148,8 +148,10 @@ results and split-screen races are on a flat screen in front of you; your own ra
 around you, in stereo 3D, from the countdown on the grid to the finish, and
 goes back to the flat screen while paused. Clicking the right thumbstick in a race puts you
 in the driver's seat, and clicking it again goes back to the game's chase camera. The window
-on the desktop mirrors the headset. A
-gamepad and the keyboard work alongside the headset's controllers.
+on the desktop mirrors the headset. Both the floating screen and the desktop mirror
+start at 3840×2160 (16:9). The game's 4:3 image keeps its shape with black bars at
+the sides. The floating screen starts 0.5 m above its former position. A gamepad and
+the keyboard work alongside the headset's controllers.
 
 On Valve Index controllers, the left thumbstick is the control stick, the right is the
 C stick, squeezing the left grip turns the left stick into a D-pad, and a firm press on
@@ -307,6 +309,11 @@ eye_scale 1.4            # eye resolution, times what the headset recommends
 msaa 4                   # antialiasing samples per pixel in stereo
 transition_s 1           # seconds the switch between flat and stereo takes
 theater_stereo 0         # 1 shows the flat screen as a 3D picture (a second render pass)
+panel_width_m 3.2        # floating screen's physical width
+panel_height_m 1.8       # floating screen's physical height (16:9)
+panel_height_offset_m 0.5 # raise the floating screen above the room origin
+panel_width_px 3840      # floating screen texture resolution
+panel_height_px 2160
 ```
 
 ## Running on an Apple Vision Pro

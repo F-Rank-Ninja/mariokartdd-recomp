@@ -304,6 +304,11 @@ void config_defaults(VrConfig& c) {
     // is level in the headset. In a race the camera's own pitch is followed instead (see
     // world_pitch) unless vr.txt has follow_camera_pitch 0.
     c.world_pitch_deg = 18.0f;
+    c.panel_width_m = 3.2f;
+    c.panel_height_m = 1.8f;
+    c.panel_height_offset_m = 0.5f;
+    c.panel_width_px = 3840;
+    c.panel_height_px = 2160;
 }
 
 void config_loaded(const VrConfig& c) {
@@ -317,6 +322,8 @@ void config_loaded(const VrConfig& c) {
 const bool installed = [] {
     vr::GameHooks h;
     h.config_defaults = config_defaults;
+    h.vr_window_width = 3840;
+    h.vr_window_height = 2160;
     h.config_loaded = config_loaded;
     h.wants_stereo = wants_stereo;
     h.eye_filter = eye_filter;

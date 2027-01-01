@@ -150,7 +150,8 @@ goes back to the flat screen while paused. Clicking the right thumbstick in a ra
 in the driver's seat, and clicking it again goes back to the game's chase camera. The window
 on the desktop mirrors the headset. Both the floating screen and the desktop mirror
 start at 3840×2160 (16:9). The game's 4:3 image keeps its shape with black bars at
-the sides. The floating screen starts 0.5 m above its former position. A gamepad and
+the sides; the menu and flyover content is still 4:3. The floating screen starts
+0.5 m above its former position. A gamepad and
 the keyboard work alongside the headset's controllers.
 
 On Valve Index controllers, the left thumbstick is the control stick, the right is the

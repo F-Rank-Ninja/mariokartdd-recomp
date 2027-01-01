@@ -23,3 +23,11 @@ On Windows, the Plus build configured and compiled with 13,445 functions (11 mor
 than retail). A 45-second scripted headless run advanced 15,734 guest frames without
 a failure. A hidden desktop run reached a rendered Grand Prix race by frame 8,000.
 Individual added courses and modes, and their audio, still need play testing.
+
+A completed race exposed indirect calls to `0x8015FE7C` and `0x8013FE90`,
+interior labels in existing functions that the original function map did not
+register as entries. The recompiler now accepts variant-specific mid-function
+entries from `<main_recomp.dol>.entries`; the Plus fixup supplies both addresses
+from `analysis/plus_entries.txt`. Replaying the recorded finish-line input with
+those entries passed the former failure point and ran for another two minutes
+without a fatal error.

@@ -53,4 +53,5 @@ gcn_add_game(
   # The Vision Pro app, on a visionOS build: see build-visionos.sh.
   VISIONOS_BUNDLE_ID com.ethannicholas.mkdd)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-             ${CMAKE_SOURCE_DIR}/analysis/plus_symbols.txt)
+             ${CMAKE_SOURCE_DIR}/analysis/plus_symbols.txt
+             ${CMAKE_SOURCE_DIR}/analysis/plus_entries.txt)

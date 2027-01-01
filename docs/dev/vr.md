@@ -58,6 +58,9 @@ game image remains 4:3 within those 16:9 surfaces; the renderer draws side bars.
 The panel position and dimensions are `vr.txt` settings; the mirror's initial size is
 set by the game's VR window hook. These are startup requests and still need a headset
 check for comfort and runtime swapchain support.
+The requested wider pre-race picture does not follow from the larger output: the game
+produces a 4:3 frame, including 2D menu art. A true wider view needs work at the game's
+projection and layout stages. Cropping or stretching that frame was explicitly declined.
 
 - `units_per_metre` 100: in view space the player's kart is about 200 units long, its
   wheelbase about 100 and its track about 150, its wheels about 65 across. (Its speed says

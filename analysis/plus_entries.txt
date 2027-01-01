@@ -1,0 +1,4 @@
+# Additional indirect entry within an existing function in the Plus DOL.
+# Called by the post-race transition through a function pointer.
+8015FE7C
+8013FE90

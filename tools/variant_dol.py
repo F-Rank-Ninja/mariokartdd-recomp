@@ -42,10 +42,13 @@ def fixup(source, target):
         raise ValueError(f'{source}: unsupported main.dol SHA-1 {digest}')
     shutil.copyfile(source, target)
     symbols = Path(f'{target}.syms')
+    entries = Path(f'{target}.entries')
     if digest == PLUS_SHA1:
         shutil.copyfile(Path(__file__).resolve().parents[1] / 'analysis' / 'plus_symbols.txt', symbols)
+        shutil.copyfile(Path(__file__).resolve().parents[1] / 'analysis' / 'plus_entries.txt', entries)
     else:
         symbols.unlink(missing_ok=True)
+        entries.unlink(missing_ok=True)
 
 
 def main():

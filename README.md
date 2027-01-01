@@ -35,19 +35,25 @@ The code in this repository and in `gcn-recomp` is released under the [MIT Licen
 
 ## Supported version
 
-Only the North American release is supported:
+The North American release and this specific Double Dash Plus build are supported:
 
 | Title | Disc ID | `main.dol` SHA-1 |
 |---|---|---|
 | Mario Kart: Double Dash!! (USA) | `GM4E01` | `e389e50357d4a5076ab3d38672204658f411123d` |
+| Mario Kart: Double Dash!! Plus | `GM4E01` | `3cd4cbfa6c9a7d4b95dd66028f14f26d23f6f304` |
 
-The build verifies this hash and stops with an error for any other version.
+The build verifies the selected image's executable and stops with an error for any other
+version. The Plus support uses its own added function map; it is not interchangeable with
+the original image.
 
 ## Status
 
 Early. The game runs from a blank memory card through the opening movie, the title screen
 and the menus into a Grand Prix race, with sound. See `docs/dev/status.md` for
 how far it gets and what is known not to work.
+
+Double Dash Plus has been built and run into a Grand Prix race on Windows. Its other
+added courses and modes have not yet been checked individually.
 
 ## Building
 
@@ -99,6 +105,17 @@ pass `-DGAME_ISO=/path/to/game.iso` when configuring.
 .\build.ps1         # Windows
 ```
 
+To build Double Dash Plus alongside the original Windows build, use:
+
+```powershell
+.\build.ps1 -GameIso rom/DoubleDashPlus.iso
+.\build-DoubleDashPlus\mkdd.exe
+```
+
+The `-GameIso` option creates a separate `build-<image name>/` directory. The ordinary
+`build/` directory keeps its configured image. On a fresh configuration without an explicit
+image, CMake chooses the first `.iso` or `.ciso` in `rom/` by name.
+
 The first build fetches the `gcn-recomp` submodule if a plain `git clone` left it empty
 (`git clone --recursive` avoids that).
 
@@ -133,6 +150,14 @@ goes back to the flat screen while paused. Clicking the right thumbstick in a ra
 in the driver's seat, and clicking it again goes back to the game's chase camera. The window
 on the desktop mirrors the headset. A
 gamepad and the keyboard work alongside the headset's controllers.
+
+On Valve Index controllers, the left thumbstick is the control stick, the right is the
+C stick, squeezing the left grip turns the left stick into a D-pad, and a firm press on
+the left trackpad is Start. To check a controller binding,
+set `$env:GCN_XR_INPUT_LOG=1` in PowerShell before starting the game; the console then
+reports each stick's OpenXR state once a second. Test while wearing the headset with the
+game visible and the SteamVR dashboard closed; an unfocused VR session reports the
+controller actions as inactive.
 
 Settings are read from a `vr.txt` in the directory you run the game from; see
 [Tuning the VR view](#tuning-the-vr-view). To use a runtime other than the active one, point

@@ -242,6 +242,19 @@ strings are zlib-compressed Cython constants) reads rpm, max rpm, four suspensio
 four wheel terrains as well, and has per-wheel rumble; what values its terrain wants is not
 known, so those are left at zero.
 
+## Valve Index grip and thumbstick (2027-01-01)
+
+An Index run under SteamVR showed the left thumbstick's OpenXR vector move to
+`(-0.34, -0.94)` while the GameCube stick stayed at `(128, 128)`. The left grip had
+put the frontend into D-pad mode, which intentionally centres the GameCube stick.
+The Index `squeeze/value` path measures finger contact even when merely holding the
+controller. The Index binding now uses `squeeze/force`, so D-pad mode requires a
+deliberate squeeze. Touch controllers keep their `squeeze/value` binding.
+
+`GCN_XR_INPUT_LOG=1` reports each stick's active state, raw vector, left grip value
+and mapped GameCube pad once a second. OpenXR reports actions inactive while the
+session is not focused; test with the headset worn and the game visible.
+
 ## Still to look at
 
 - Wearing it, further: scale, the HUD's distance and size, the pitch, comfort at speed.

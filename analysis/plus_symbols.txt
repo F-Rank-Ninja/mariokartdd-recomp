@@ -1,0 +1,13 @@
+# Double Dash Plus 3cd4cbfa6c9a7d4b95dd66028f14f26d23f6f304 additions.
+# Function boundaries only; no code or data from the disc.
+plus_80004220 = .init:0x80004220; // type:function size:0x10
+plus_803E2300 = .text:0x803E2300; // type:function size:0x18C
+plus_803E248C = .text:0x803E248C; // type:function size:0x50
+plus_803E24DC = .text:0x803E24DC; // type:function size:0x60
+plus_803E253C = .text:0x803E253C; // type:function size:0x34
+plus_803E2570 = .text:0x803E2570; // type:function size:0x150
+plus_803E26C0 = .text:0x803E26C0; // type:function size:0x28
+plus_803E26E8 = .text:0x803E26E8; // type:function size:0x30
+plus_803E2718 = .text:0x803E2718; // type:function size:0x28
+plus_803E2740 = .text:0x803E2740; // type:function size:0x58
+plus_803E2798 = .text:0x803E2798; // type:function size:0x84
